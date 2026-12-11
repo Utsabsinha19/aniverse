@@ -151,11 +151,11 @@ export default function CommandPalette({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/80 p-4 pt-[12vh] backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/80 p-3 sm:p-4 pt-4 sm:pt-[10vh] backdrop-blur-md animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl overflow-hidden rounded-2xl border border-line bg-panel shadow-2xl shadow-black/60 transition-all duration-200 animate-in zoom-in-95"
+        className="w-full max-w-2xl max-h-[85dvh] flex flex-col overflow-hidden rounded-2xl border border-line bg-panel shadow-2xl shadow-black/60 transition-all duration-200 animate-in zoom-in-95"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search header */}
@@ -187,6 +187,14 @@ export default function CommandPalette({
           <kbd className="hidden sm:inline-flex items-center rounded border border-line bg-panel2 px-2 py-0.5 font-mono text-[10px] text-ink-dim">
             ESC
           </kbd>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close search"
+            className="sm:hidden ml-2 flex h-8 w-8 items-center justify-center rounded-lg border border-line text-ink-dim hover:text-ink"
+          >
+            ✕
+          </button>
         </form>
 
         {/* Content body */}

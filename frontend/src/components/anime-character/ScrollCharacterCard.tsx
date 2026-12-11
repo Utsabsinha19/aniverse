@@ -47,7 +47,7 @@ export default function ScrollCharacterCard() {
   return (
     <motion.div
       style={isReducedMotion ? undefined : { y: translateY }}
-      className="fixed right-4 top-40 z-30 hidden sm:flex flex-col items-end pointer-events-none select-none"
+      className="fixed right-4 top-40 z-30 hidden xl:flex flex-col items-end pointer-events-none select-none"
     >
       {/* Speech bubble */}
       <AnimatePresence>

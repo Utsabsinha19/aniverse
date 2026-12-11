@@ -77,9 +77,9 @@ export default function RankingCarousels({
 
   return (
     <section className="container-page py-6">
-      <div className="grid grid-cols-1 gap-8 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 sm:gap-8 xl:grid-cols-2">
         {/* Most Popular Column */}
-        <div className="rounded-3xl border border-line bg-panel/60 p-5 backdrop-blur-sm">
+        <div className="min-w-0 rounded-2xl sm:rounded-3xl border border-line bg-panel/60 p-4 sm:p-5 backdrop-blur-sm">
           <div className="mb-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="text-xl">🔥</span>
@@ -101,7 +101,7 @@ export default function RankingCarousels({
         </div>
 
         {/* Most Favourite Column */}
-        <div className="rounded-3xl border border-line bg-panel/60 p-5 backdrop-blur-sm">
+        <div className="min-w-0 rounded-2xl sm:rounded-3xl border border-line bg-panel/60 p-4 sm:p-5 backdrop-blur-sm">
           <div className="mb-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="text-xl">💖</span>

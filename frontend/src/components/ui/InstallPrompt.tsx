@@ -85,7 +85,7 @@ export default function InstallPrompt() {
   if (dismissed || (!deferredPrompt && !showIosHint)) return null;
 
   return (
-    <div className="safe-bottom fixed bottom-4 left-4 right-4 z-40 mx-auto max-w-sm rounded-2xl border border-line bg-panel/95 p-4 shadow-xl backdrop-blur-md sm:left-auto sm:right-4">
+    <div className="safe-bottom fixed bottom-20 lg:bottom-4 left-4 right-4 z-40 mx-auto max-w-sm rounded-2xl border border-line bg-panel/95 p-4 shadow-xl backdrop-blur-md sm:left-auto sm:right-4">
       <div className="flex items-start gap-3">
         <span className="text-2xl" aria-hidden="true">📲</span>
         <div className="flex-1">

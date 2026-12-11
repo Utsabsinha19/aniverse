@@ -77,7 +77,7 @@ export default function MobileNav() {
             <Link
               key={item.label}
               href={item.href}
-              className={`flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-colors ${
+              className={`flex flex-1 min-w-0 min-h-[44px] flex-col items-center justify-center py-1 px-1 rounded-xl transition-colors ${
                 isActive ? "text-pink font-bold" : "text-ink-dim hover:text-ink"
               }`}
             >

@@ -48,11 +48,25 @@
 
   html {
     scroll-behavior: smooth;
+    max-width: 100%;
+    overflow-x: clip;
   }
 
   body {
     @apply bg-void text-ink font-body antialiased selection:bg-pink/30 selection:text-white;
-    overflow-x: hidden;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 
   /* Custom sleek scrollbar */
@@ -79,7 +93,12 @@
 
 @layer components {
   .container-page {
-    @apply mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[1440px] min-w-0;
+    padding-inline: clamp(1rem, 3.5vw, 3rem);
+  }
+
+  .section-space {
+    padding-block: clamp(2rem, 5vw, 4.5rem);
   }
 
   .eyebrow {
@@ -118,7 +137,7 @@
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-all duration-200 active:scale-[0.96];
+    @apply inline-flex min-h-[40px] items-center justify-center gap-2 rounded-full px-4 py-2 text-center text-sm font-semibold transition-all duration-200 active:scale-[0.96];
   }
   .btn-primary {
     @apply btn bg-pink text-white shadow-pink-glow hover:bg-pink-dim hover:shadow-pink-glow-lg;

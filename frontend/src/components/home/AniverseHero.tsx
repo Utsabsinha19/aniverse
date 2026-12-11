@@ -26,23 +26,23 @@ export default function AniverseHero() {
   };
 
   return (
-    <section className="relative overflow-hidden rounded-3xl border border-pink/20 bg-gradient-to-r from-[#120F24] via-[#17132F] to-[#0A0915] p-6 sm:p-10 shadow-2xl shadow-black/80">
+    <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-pink/20 bg-gradient-to-r from-[#120F24] via-[#17132F] to-[#0A0915] p-5 sm:p-8 lg:p-12 shadow-2xl shadow-black/80">
       {/* Background glow meshes */}
       <div className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-pink/15 blur-[100px]" />
       <div className="pointer-events-none absolute right-10 -bottom-20 h-80 w-80 rounded-full bg-purple/20 blur-[120px]" />
 
-      <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.3fr_1fr]">
+      <div className="relative z-10 grid grid-cols-1 items-center gap-6 sm:gap-8 lg:grid-cols-[1.3fr_1fr]">
         {/* Left Column: AI Assistant Prompt */}
-        <div className="flex flex-col justify-center space-y-6">
+        <div className="flex min-w-0 flex-col justify-center space-y-5 sm:space-y-6">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-pink/30 bg-pink/10 px-3 py-1 text-xs font-semibold text-pink mb-3 shadow-pink-glow">
               <span>✦</span>
               <span>AI Anime Companion</span>
             </div>
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl tracking-wide text-ink font-bold leading-tight">
+            <h1 className="font-display text-[clamp(2rem,5.5vw,3.75rem)] tracking-wide text-ink font-bold leading-[1.08]">
               Hi! I&apos;m <span className="text-pink text-transparent bg-clip-text bg-gradient-to-r from-pink to-[#FF6BA8]">Aniverse</span> ✦
             </h1>
-            <p className="mt-2 text-base sm:text-lg text-ink-dim font-medium">
+            <p className="mt-2.5 max-w-xl text-[clamp(0.95rem,1.8vw,1.125rem)] text-ink-dim font-medium leading-relaxed">
               Ask me anything about anime! I learn your taste to find your next favorite show.
             </p>
           </div>
@@ -84,9 +84,9 @@ export default function AniverseHero() {
         </div>
 
         {/* Right Column: Character Visual Artwork */}
-        <div className="relative flex justify-center lg:justify-end items-center">
+        <div className="relative flex min-w-0 justify-center lg:justify-end items-center">
           {/* Subtle star particle glow */}
-          <div className="relative h-[280px] sm:h-[360px] lg:h-[420px] w-full max-w-[480px]">
+          <div className="relative h-[220px] sm:h-[320px] lg:h-[400px] w-full max-w-[480px]">
             <Image
               src="/images/aniverse-hero-companion.png"
               alt="Aniverse AI Companion"

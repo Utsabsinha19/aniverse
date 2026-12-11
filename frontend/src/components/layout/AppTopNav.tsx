@@ -308,7 +308,7 @@ export default function AppTopNav({ genres = [] }: { genres?: Genre[] }) {
 
       {/* Drawer panel */}
       <aside
-        className={`fixed top-0 left-0 z-50 h-full w-72 bg-void border-r border-line flex flex-col transition-transform duration-300 ease-out lg:hidden ${
+        className={`fixed top-0 left-0 z-50 h-dvh w-[min(85vw,20rem)] bg-void border-r border-line flex flex-col safe-top safe-bottom transition-transform duration-300 ease-out lg:hidden ${
           mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
         }`}
         aria-label="Mobile navigation"

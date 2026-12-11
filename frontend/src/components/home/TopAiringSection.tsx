@@ -23,7 +23,7 @@ export default function TopAiringSection({ anime }: { anime: Anime[] }) {
   return (
     <section className="container-page py-6">
       {/* Header */}
-      <div className="mb-4 flex items-center justify-between">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
           <span className="flex h-3 w-3 relative">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink opacity-75" />
@@ -76,7 +76,7 @@ export default function TopAiringSection({ anime }: { anime: Anime[] }) {
             <Link
               key={item.mal_id}
               href={`/anime/${item.mal_id}`}
-              className="group flex w-72 sm:w-80 shrink-0 items-center gap-3.5 rounded-2xl border border-line bg-panel p-3 transition-all hover:border-pink/40 hover:bg-panel2 hover:shadow-lg"
+              className="group flex w-[min(82vw,20rem)] shrink-0 items-center gap-3.5 rounded-2xl border border-line bg-panel p-3 transition-all hover:border-pink/40 hover:bg-panel2 hover:shadow-lg"
             >
               {/* Poster thumbnail */}
               <div className="relative h-24 w-16 shrink-0 overflow-hidden rounded-xl border border-line bg-panel2">
