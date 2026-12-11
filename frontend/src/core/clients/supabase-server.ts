@@ -73,6 +73,11 @@ export async function getUser() {
       }
     }
 
+    const supaUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    if (!supaUrl || supaUrl.includes("mock.supabase.co")) {
+      return null;
+    }
+
     const supabase = createClient();
     const {
       data: { user },
@@ -102,6 +107,11 @@ export async function getProfile(userId?: string) {
     if (userId) {
       const neonProf = await getNeonProfile(userId);
       if (neonProf) return neonProf as any;
+    }
+
+    const supaUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    if (!supaUrl || supaUrl.includes("mock.supabase.co")) {
+      return null;
     }
 
     const supabase = createClient();

@@ -23,11 +23,11 @@ const nextConfig = {
     const csp = [
       "default-src 'self'",
       "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com/recaptcha/ https://recaptcha.google.com/",
-      `script-src 'self' 'unsafe-inline' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/${isDev ? " 'unsafe-eval'" : ""}`,
+      `script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/${isDev ? " 'unsafe-eval'" : ""}`,
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "img-src 'self' data: blob: https://cdn.myanimelist.net https://*.cdn.myanimelist.net https://*.myanimelist.net https://images.unsplash.com",
       "font-src 'self' data: https://fonts.gstatic.com",
-      "connect-src 'self' https://api.jikan.moe https://*.supabase.co https://*.google.com",
+      "connect-src 'self' https://api.jikan.moe https://*.supabase.co https://*.google.com https://vitals.vercel-insights.com",
       "object-src 'none'",
       "base-uri 'self'",
       "form-action 'self'",
