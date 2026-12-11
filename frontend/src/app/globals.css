@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: 'Bebas Neue', 'Impact', sans-serif;
+    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+    color-scheme: dark;
+    --c-void: 7 7 13;
+    --c-panel: 16 16 26;
+    --c-panel2: 21 21 36;
+    --c-panel3: 27 26 44;
+    --c-line: rgba(255, 255, 255, 0.08);
+    --c-ink: 255 255 255;
+    --c-ink-dim: 148 150 168;
+    --c-ink-faint: 90 92 114;
+    --c-pink: 255 46 116;
+    --c-pink-dim: 224 32 90;
+    --c-cyan: 0 240 255;
+    --c-cyan-dim: 0 190 205;
+    --c-amber: 255 180 50;
+  }
+
+  :root.light {
+    color-scheme: light;
+    --c-void: 248 248 252;
+    --c-panel: 255 255 255;
+    --c-panel2: 240 240 246;
+    --c-panel3: 230 230 240;
+    --c-line: rgba(20, 18, 30, 0.09);
+    --c-ink: 15 14 23;
+    --c-ink-dim: 85 83 100;
+    --c-ink-faint: 140 138 155;
+    --c-pink: 255 46 116;
+    --c-pink-dim: 220 30 90;
+    --c-cyan: 0 160 180;
+    --c-cyan-dim: 0 130 150;
+    --c-amber: 210 120 10;
+  }
+
+  * {
+    @apply border-line;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-void text-ink font-body antialiased selection:bg-pink/30 selection:text-white;
+    overflow-x: hidden;
+  }
+
+  /* Custom sleek scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--c-void));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--c-pink) / 0.5);
+  }
+
+  :focus-visible {
+    outline: 2px solid theme("colors.pink.DEFAULT");
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8;
+  }
+
+  .eyebrow {
+    @apply relative inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-pink font-semibold;
+  }
+
+  .card-cinematic {
+    @apply rounded-xl border border-line bg-panel transition-all duration-300;
+  }
+
+  .card-elevated {
+    @apply rounded-xl border border-line bg-panel2 transition-all duration-300;
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden rounded-lg bg-panel2;
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      100deg,
+      transparent 30%,
+      rgb(var(--c-pink) / 0.08) 45%,
+      rgb(var(--c-cyan) / 0.08) 55%,
+      transparent 70%
+    );
+    animation: shimmerSweep 1.8s ease-in-out infinite;
+  }
+  @keyframes shimmerSweep {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-all duration-200 active:scale-[0.96];
+  }
+  .btn-primary {
+    @apply btn bg-pink text-white shadow-pink-glow hover:bg-pink-dim hover:shadow-pink-glow-lg;
+  }
+  .btn-secondary {
+    @apply btn border border-line bg-panel text-ink hover:bg-panel2 hover:border-white/20;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-ink-dim hover:text-ink hover:bg-panel;
+  }
+
+  .input {
+    @apply w-full rounded-full border border-line bg-panel/80 px-4 py-2 text-sm text-ink placeholder-ink-faint backdrop-blur-md transition-colors focus:border-pink focus:outline-none focus:ring-1 focus:ring-pink/50;
+  }
+
+  .on-air-dot {
+    @apply inline-block h-2 w-2 rounded-full bg-pink animate-pulse;
+  }
+
+  /* Safe area insets for PWA notched devices */
+  .safe-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+@layer utilities {
+  /* animate-in / fade-in / slide-in utilities (used in WelcomeBanner and modals) */
+  .animate-in {
+    animation-fill-mode: both;
+    animation-duration: 300ms;
+  }
+
+  .fade-in {
+    animation-name: fadeIn;
+  }
+
+  .slide-in-from-bottom-4 {
+    animation-name: slideInFromBottom4;
+  }
+
+  .slide-in-from-top-2 {
+    animation-name: slideInFromTop2;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes slideInFromBottom4 {
+    from { transform: translateY(1rem); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+
+  @keyframes slideInFromTop2 {
+    from { transform: translateY(-0.5rem); opacity: 0; }
+    to   { transform: translateY(0);       opacity: 1; }
+  }
+
+  /* fade-in for modals and overlays */
+  .animate-fade-in {
+    animation: fadeIn 0.25s ease-out both;
+  }
+
+  /* Neon glow border helpers */
+  .glow-border-pink {
+    box-shadow: 0 0 0 1px rgb(var(--c-pink) / 0.5), 0 0 20px rgb(var(--c-pink) / 0.25);
+  }
+  .glow-border-cyan {
+    box-shadow: 0 0 0 1px rgb(var(--c-cyan) / 0.5), 0 0 20px rgb(var(--c-cyan) / 0.25);
+  }
+
+  /* Hide scrollbar while keeping scroll functionality */
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
