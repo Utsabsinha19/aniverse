@@ -5,7 +5,7 @@ const nextConfig = {
   ...(process.env.DOCKER_BUILD === "true" ? { output: "standalone" } : {}),
   poweredByHeader: false,
   images: {
-    unoptimized: process.env.NODE_ENV !== "production",
+    unoptimized: true,
     remotePatterns: [
       { protocol: "https", hostname: "cdn.myanimelist.net" },
       { protocol: "https", hostname: "*.cdn.myanimelist.net" },
