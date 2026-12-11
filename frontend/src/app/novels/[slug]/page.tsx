@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getNovelBySlug, getNovelChapters } from "@/core/clients/novels";
 
@@ -54,7 +55,19 @@ export default async function NovelDetailPage({
         {/* Hero Banner Card */}
         <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-zinc-950/80 p-6 backdrop-blur-2xl md:p-10">
           <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
-            <div className="flex-1">
+            {/* Cover Artwork */}
+            <div className="relative aspect-[16/9] md:aspect-[4/3] w-full md:w-72 shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-zinc-900 shadow-xl">
+              <Image
+                src={novel.cover_url || `/images/novels/${novel.slug}.svg`}
+                alt={novel.title}
+                fill
+                unoptimized
+                sizes="(max-width: 768px) 100vw, 288px"
+                className="object-cover"
+              />
+            </div>
+
+            <div className="flex-1 min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-full border border-cyan-500/40 bg-cyan-500/10 px-3 py-0.5 text-xs font-semibold uppercase tracking-wider text-cyan-300">
                   {novel.license_type.replace(/_/g, " ")}

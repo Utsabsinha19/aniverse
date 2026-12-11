@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import type { Novel } from "@/core/clients/novels";
 
 interface NovelCardProps {
@@ -24,6 +25,18 @@ export default function NovelCard({ novel }: NovelCardProps) {
 
       {/* Card Header & Badges */}
       <div className="relative z-10">
+        {/* Title-Matched Cover Artwork */}
+        <div className="relative mb-4 aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-zinc-900">
+          <Image
+            src={novel.cover_url || `/images/novels/${novel.slug}.svg`}
+            alt={novel.title}
+            fill
+            unoptimized
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        </div>
+
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <span
             className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider ${licenseBadgeClass}`}

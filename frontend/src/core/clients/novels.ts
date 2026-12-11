@@ -74,6 +74,7 @@ export const CURATED_OPEN_SOURCE_NOVELS: Novel[] = [
     highlights:
       "Widely regarded as one of the definitive modern web fiction masterworks; ideal benchmark for multi-chapter reader navigation and character relationship graph tracking.",
     cover_gradient: "from-violet-900/80 via-indigo-900/60 to-purple-950/90",
+    cover_url: "/images/novels/mother-of-learning.svg",
     rating: 4.95,
     view_count: 18420,
   },
@@ -94,6 +95,7 @@ export const CURATED_OPEN_SOURCE_NOVELS: Novel[] = [
     highlights:
       "A foundational cornerstone of Japanese literature and the direct creative inspiration behind major anime characters and adaptations (Bungou Stray Dogs, Aoi Bungaku, Junji Ito).",
     cover_gradient: "from-slate-900/90 via-zinc-900/80 to-stone-950/90",
+    cover_url: "/images/novels/no-longer-human.svg",
     rating: 4.92,
     view_count: 24150,
   },
@@ -114,6 +116,7 @@ export const CURATED_OPEN_SOURCE_NOVELS: Novel[] = [
     highlights:
       "One of Japan's most cherished fairy-tale allegories, providing the thematic DNA for anime masterpieces such as Galaxy Express 999, Night on the Galactic Railroad (1985 anime), and Mawaru Penguindrum.",
     cover_gradient: "from-cyan-950/90 via-blue-900/70 to-indigo-950/90",
+    cover_url: "/images/novels/night-on-the-galactic-railroad.svg",
     rating: 4.89,
     view_count: 15200,
   },
@@ -134,6 +137,7 @@ export const CURATED_OPEN_SOURCE_NOVELS: Novel[] = [
     highlights:
       "The primordial blueprint for the entire battle-shonen and cultivation manga/anime genres, directly inspiring Dragon Ball, Saiyuki, The God of High School, and countless fantasy power systems.",
     cover_gradient: "from-amber-950/90 via-orange-900/70 to-red-950/90",
+    cover_url: "/images/novels/journey-to-the-west.svg",
     rating: 4.96,
     view_count: 31500,
   },
@@ -154,6 +158,7 @@ export const CURATED_OPEN_SOURCE_NOVELS: Novel[] = [
     highlights:
       "Masterful showcase for non-linear storytelling, subjective narration, and character psychology adapted into cinema by Akira Kurosawa and frequently referenced in mystery anime.",
     cover_gradient: "from-red-950/90 via-stone-900/80 to-zinc-950/90",
+    cover_url: "/images/novels/rashomon-in-a-grove.svg",
     rating: 4.87,
     view_count: 9800,
   },
@@ -174,6 +179,7 @@ export const CURATED_OPEN_SOURCE_NOVELS: Novel[] = [
     highlights:
       "A critically acclaimed, fully open-license hard science-fiction masterwork exploring themes of neural networks, transhuman augmentation, and non-conscious intelligence.",
     cover_gradient: "from-emerald-950/90 via-teal-900/70 to-slate-950/90",
+    cover_url: "/images/novels/blindsight.svg",
     rating: 4.91,
     view_count: 14300,
   },
@@ -194,6 +200,7 @@ export const CURATED_OPEN_SOURCE_NOVELS: Novel[] = [
     highlights:
       "A classic open-source digital rights manifesto in novel form, resonating deeply with cyberpunk and rebellion narratives.",
     cover_gradient: "from-teal-950/90 via-cyan-900/70 to-blue-950/90",
+    cover_url: "/images/novels/little-brother.svg",
     rating: 4.85,
     view_count: 11200,
   },
@@ -214,6 +221,7 @@ export const CURATED_OPEN_SOURCE_NOVELS: Novel[] = [
     highlights:
       "The quintessential archetype of bodily transformation and psychological alienation, echoed across supernatural and body-horror anime genres (Tokyo Ghoul, Parasyte).",
     cover_gradient: "from-amber-950/80 via-stone-900/90 to-yellow-950/90",
+    cover_url: "/images/novels/the-metamorphosis.svg",
     rating: 4.88,
     view_count: 19400,
   },
@@ -234,6 +242,7 @@ export const CURATED_OPEN_SOURCE_NOVELS: Novel[] = [
     highlights:
       "A legendary cornerstone of modern serialized web fiction celebrated for creative tactical power interactions and complex anti-hero dynamics.",
     cover_gradient: "from-purple-950/90 via-fuchsia-900/60 to-slate-950/90",
+    cover_url: "/images/novels/worm.svg",
     rating: 4.93,
     view_count: 22300,
   },
@@ -254,6 +263,7 @@ export const CURATED_OPEN_SOURCE_NOVELS: Novel[] = [
     highlights:
       "The historical literary grandmother of modern 'Isekai' (portal fantasy), influencing countless Japanese light novels, games, and animations (Pandora Hearts, Serial Experiments Lain, CLAMP).",
     cover_gradient: "from-pink-950/90 via-rose-900/60 to-purple-950/90",
+    cover_url: "/images/novels/alices-adventures-in-wonderland.svg",
     rating: 4.86,
     view_count: 16700,
   },
@@ -274,6 +284,7 @@ export const CURATED_OPEN_SOURCE_NOVELS: Novel[] = [
     highlights:
       "Considered the oldest surviving Japanese narrative prose work and the world's earliest proto-science-fiction romance; immortalized in Studio Ghibli's The Tale of the Princess Kaguya and referenced ubiquitously throughout anime culture.",
     cover_gradient: "from-emerald-950/90 via-lime-950/60 to-teal-950/90",
+    cover_url: "/images/novels/the-tale-of-the-bamboo-cutter.svg",
     rating: 4.94,
     view_count: 27800,
   },
@@ -294,6 +305,7 @@ export const CURATED_OPEN_SOURCE_NOVELS: Novel[] = [
     highlights:
       "The definitive pioneer of mechanical time travel in speculative literature, laying the conceptual groundwork for time-travel mechanics in anime (Steins;Gate, Erased).",
     cover_gradient: "from-blue-950/90 via-sky-900/60 to-slate-950/90",
+    cover_url: "/images/novels/the-time-machine.svg",
     rating: 4.84,
     view_count: 13600,
   },
