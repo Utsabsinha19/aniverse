@@ -7,7 +7,6 @@ import { createClient } from "@/core/clients/supabase";
 import PasswordChecklist, { getPasswordRules } from "./PasswordChecklist";
 import GoogleIcon from "@/components/icons/GoogleIcon";
 import PhoneAuthForm from "@/components/features/auth/PhoneAuthForm";
-import { neonRegisterAction } from "@/app/actions/neon-auth";
 
 export default function RegisterForm({
   hasGoogle = true,
@@ -44,20 +43,33 @@ export default function RegisterForm({
         name.trim().toLowerCase().replace(/[^a-z0-9_]/g, "") ||
         `user_${Date.now().toString().slice(-4)}`;
 
-      // 1. Register with Neon Auth
-      const neonRes = await neonRegisterAction(
-        email.trim().toLowerCase(),
-        password,
-        username,
-        name.trim()
-      );
+      // 1. Register with Neon Auth API
+      const neonHttpRes = await fetch("/api/auth/neon/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({
+          email: email.trim().toLowerCase(),
+          password,
+          username,
+          display_name: name.trim() || username,
+        }),
+      });
+      const neonJson = await neonHttpRes.json().catch(() => ({}));
 
-      if (neonRes.success) {
+      if (neonHttpRes.ok && neonJson?.data?.user) {
         window.location.href = "/onboarding";
         return;
       }
 
-      // 2. Fallback to Supabase
+      // 2. Fallback to Supabase only if configured (avoid mock.supabase.co hang)
+      const supaUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+      if (!supaUrl || supaUrl.includes("mock.supabase.co")) {
+        setError(neonJson?.error || "Failed to create account. Please try again.");
+        setLoading(false);
+        return;
+      }
+
       const { data, error: signUpError } = await supabase.auth.signUp({
         email: email.trim().toLowerCase(),
         password,
@@ -70,7 +82,7 @@ export default function RegisterForm({
       });
 
       if (signUpError) {
-        setError(neonRes.error || signUpError.message || "Failed to create account.");
+        setError(neonJson?.error || signUpError.message || "Failed to create account.");
         setLoading(false);
         return;
       }

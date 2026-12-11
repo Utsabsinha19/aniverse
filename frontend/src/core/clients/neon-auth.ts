@@ -236,6 +236,20 @@ export function getNeonSql() {
   return neon(url)
 }
 
+let neonTablesInitialized = false
+async function ensureNeonAuthTables(sql: NonNullable<ReturnType<typeof getNeonSql>>): Promise<void> {
+  if (neonTablesInitialized) return
+  try {
+    await sql`CREATE EXTENSION IF NOT EXISTS pgcrypto;`
+    await sql`CREATE TABLE IF NOT EXISTS public.users (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), email TEXT UNIQUE NOT NULL, password_hash TEXT NOT NULL, email_verified BOOLEAN DEFAULT FALSE, created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW());`
+    await sql`CREATE TABLE IF NOT EXISTS public.profiles (id UUID PRIMARY KEY REFERENCES public.users(id) ON DELETE CASCADE, username TEXT UNIQUE NOT NULL, display_name TEXT, avatar_url TEXT, bio TEXT, role TEXT DEFAULT 'USER', reputation_score INTEGER DEFAULT 0, plan_tier TEXT DEFAULT 'FREE', plan_status TEXT DEFAULT 'ACTIVE', total_viewing_time_seconds INTEGER DEFAULT 0, created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW());`
+    await sql`CREATE TABLE IF NOT EXISTS public.sessions (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), user_id UUID NOT NULL REFERENCES public.users(id) ON DELETE CASCADE, token TEXT UNIQUE NOT NULL, expires_at TIMESTAMPTZ NOT NULL, created_at TIMESTAMPTZ DEFAULT NOW());`
+    neonTablesInitialized = true
+  } catch {
+    // Non-fatal if tables already exist or role lacks DDL permissions
+  }
+}
+
 /**
  * Register a new user and profile with Neon Auth.
  */
@@ -267,6 +281,7 @@ export async function neonSignUp(
 
   if (sql) {
     try {
+      await ensureNeonAuthTables(sql)
       // Check existing email
       const existing = await sql`SELECT id FROM public.users WHERE email = ${normalizedEmail} LIMIT 1;`
       if (existing.length > 0) {
@@ -375,6 +390,7 @@ export async function neonSignIn(email: string, password: string): Promise<NeonA
 
   if (sql) {
     try {
+      await ensureNeonAuthTables(sql)
       const users = await sql`
         SELECT id, email, password_hash, created_at, updated_at
         FROM public.users

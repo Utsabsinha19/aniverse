@@ -7,8 +7,6 @@ import { createClient } from "@/core/clients/supabase";
 import GoogleIcon from "@/components/icons/GoogleIcon";
 import PhoneAuthForm from "@/components/features/auth/PhoneAuthForm";
 
-import { neonLoginAction } from "@/app/actions/neon-auth";
-
 const REMEMBER_KEY = "aniverse:rememberedEmail";
 
 export default function LoginForm({
@@ -46,9 +44,19 @@ export default function LoginForm({
     }
 
     try {
-      // 1. Authenticate with Neon Auth
-      const neonRes = await neonLoginAction(email.trim().toLowerCase(), password);
-      if (neonRes.success) {
+      // 1. Authenticate with Neon Auth API
+      const neonHttpRes = await fetch("/api/auth/neon/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({
+          email: email.trim().toLowerCase(),
+          password,
+        }),
+      });
+      const neonJson = await neonHttpRes.json().catch(() => ({}));
+
+      if (neonHttpRes.ok && neonJson?.data?.user) {
         const targetUrl =
           !callbackUrl || callbackUrl === "/login" || callbackUrl === "/register"
             ? "/app/library"
@@ -58,14 +66,21 @@ export default function LoginForm({
         return;
       }
 
-      // 2. Fallback to Supabase
+      // 2. Fallback to Supabase only if configured (avoid mock.supabase.co hang)
+      const supaUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+      if (!supaUrl || supaUrl.includes("mock.supabase.co")) {
+        setError(neonJson?.error || "Invalid email or password.");
+        setLoading(false);
+        return;
+      }
+
       const { data, error: signInError } = await supabase.auth.signInWithPassword({
         email: email.trim().toLowerCase(),
         password,
       });
 
       if (signInError) {
-        setError(neonRes.error || signInError.message || "Invalid email or password.");
+        setError(neonJson?.error || signInError.message || "Invalid email or password.");
         setLoading(false);
         return;
       }
