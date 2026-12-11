@@ -3,6 +3,69 @@ import { neon } from '@neondatabase/serverless'
 
 export const NEON_SESSION_COOKIE = 'aniverse_neon_session'
 
+function getNeonAuthBaseUrl(): string | null {
+  const url = process.env.NEON_AUTH_BASE_URL || process.env.NEXT_PUBLIC_NEON_AUTH_URL
+  return url ? url.replace(/\/+$/, '') : null
+}
+
+function getAuthOrigin(): string {
+  if (process.env.NEXT_PUBLIC_APP_URL) return process.env.NEXT_PUBLIC_APP_URL.replace(/\/+$/, '')
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`
+  return 'http://localhost:3000'
+}
+
+/**
+ * Mirrors sign-up into Neon Managed Auth (Better Auth) so users also appear
+ * in the Neon Console Auth dashboard (`neon_auth`). Best-effort / non-blocking.
+ */
+async function syncUserToNeonManagedAuth(params: {
+  email: string
+  password: string
+  name: string
+}): Promise<void> {
+  const baseUrl = getNeonAuthBaseUrl()
+  if (!baseUrl) return
+
+  try {
+    await fetch(`${baseUrl}/sign-up/email`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Origin: getAuthOrigin(),
+      },
+      body: JSON.stringify({
+        email: params.email,
+        password: params.password,
+        name: params.name,
+      }),
+    })
+  } catch {
+    // Non-fatal: local Neon Postgres users/profiles/sessions are already persisted
+  }
+}
+
+async function verifyWithNeonManagedAuth(email: string, password: string): Promise<{ name?: string } | null> {
+  const baseUrl = getNeonAuthBaseUrl()
+  if (!baseUrl) return null
+
+  try {
+    const res = await fetch(`${baseUrl}/sign-in/email`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Origin: getAuthOrigin(),
+      },
+      body: JSON.stringify({ email, password }),
+    })
+    if (!res.ok) return null
+    const data = await res.json().catch(() => null)
+    return { name: data?.user?.name }
+  } catch {
+    return null
+  }
+}
+
 export type UserPlanTier = 'FREE' | 'OTAKU_PRO' | 'KAIJU_ELITE' | 'STUDIO_CREATOR'
 export type UserPlanStatus = 'ACTIVE' | 'TRIALING' | 'CANCELLED' | 'PAST_DUE'
 export type ContentConsumptionType = 'ANIME' | 'MANGA' | 'SPATIAL_WORLD' | 'STUDIO_PROJECT'
@@ -256,6 +319,13 @@ export async function neonSignUp(
         updated_at: profileRow.updated_at,
       }
 
+      // Sync to Neon Managed Auth (Neon Console Auth tab)
+      await syncUserToNeonManagedAuth({
+        email: normalizedEmail,
+        password,
+        name: finalDisplayName,
+      })
+
       return { success: true, user, profile, sessionToken }
     } catch (err: any) {
       return { success: false, error: err.message || 'Neon database registration failed.' }
@@ -313,7 +383,12 @@ export async function neonSignIn(email: string, password: string): Promise<NeonA
       `
 
       if (users.length === 0) {
-        return { success: false, error: 'Invalid email or password.' }
+        // Check if user exists in Neon Managed Auth and auto-provision local profile
+        const managedUser = await verifyWithNeonManagedAuth(normalizedEmail, password)
+        if (!managedUser) {
+          return { success: false, error: 'Invalid email or password.' }
+        }
+        return neonSignUp(normalizedEmail, password, undefined, managedUser.name || normalizedEmail.split('@')[0])
       }
 
       const userRow = users[0]
@@ -374,6 +449,13 @@ export async function neonSignIn(email: string, password: string): Promise<NeonA
             created_at: userRow.created_at,
             updated_at: userRow.updated_at,
           }
+
+      // Sync to Neon Managed Auth (Neon Console Auth tab)
+      await syncUserToNeonManagedAuth({
+        email: normalizedEmail,
+        password,
+        name: profile.display_name || profile.username,
+      })
 
       return { success: true, user, profile, sessionToken }
     } catch (err: any) {
